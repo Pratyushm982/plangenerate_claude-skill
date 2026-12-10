@@ -63,7 +63,7 @@ Ask 3-6 questions with AskUserQuestion (at most 4 per call, so use two calls if 
 - Preferred stack and platform
 - Constraints: time, budget, hardware, licences, offline or online, dependencies to avoid
 - What "done" looks like
-- How to work: commit after each phase, anything never to commit, AI attribution lines in commits
+- How to work: who commits after each phase, and anything never to commit. Offer these in plain words: (1) Claude commits under the user's git identity only, with no `Co-Authored-By` line, so Claude is not listed on GitHub; (2) Claude commits and adds that line, so Claude shows as co-author; (3) the user commits themselves, with the command from Claude if they want it. Pushing happens only when the user says so, whichever they pick.
 - Privacy: should `Plan/` and `CLAUDE.md` be committed or kept out of git? `brief.md` holds their words exactly, so say that if the repository is or may become public, anyone could read it. If they keep them out, record the decision and make adding them to `.gitignore` a Phase 1 task.
 
 Make each question stand on its own, offer concrete options drawn from this project, and put your recommendation first. Don't ask what the brief already settled. Follow up only where an answer leaves a real gap.
