@@ -32,6 +32,7 @@ it one phase at a time.
 * **Phases you can check** — each has tasks, deliverables, a pass/fail "done when" check and risks.
 * **Remembers the context** — your own words, the folder tree, every decision and a dated session log.
 * **Stays in control** — no code, installs or commits while planning; you choose which phases to build.
+* **Your Git, your call** — choose who commits and whether Claude appears as co-author; nothing is pushed until you say so.
 * **Sized to the project** — a small script gets a short plan.
 * **Privacy aware** — asks whether the plan files should be committed.
 * **Resumes** — run it again to see where the project stands. Nothing is overwritten.
@@ -55,6 +56,18 @@ mkdir -p ~/.claude/skills && cp -r plangenerate ~/.claude/skills/
 
 To install it for one project only, copy the folder into that project's `.claude/skills/` instead.
 If the command does not show up, run `/reload-skills` or start a new session.
+
+To update an installed copy, run `git pull` in the cloned folder, then:
+
+```bash
+# Windows (PowerShell)
+Copy-Item -Recurse -Force plangenerate\* "$HOME\.claude\skills\plangenerate"
+
+# Linux / macOS
+cp -r plangenerate/. ~/.claude/skills/plangenerate/
+```
+
+Updating the skill does not change the plans already written in your projects.
 
 Then open your project folder (it can be empty) and run:
 
