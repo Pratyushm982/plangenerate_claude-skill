@@ -25,7 +25,8 @@ Write the block below to `CLAUDE.md` in the project root. It is loaded into ever
 - The next phase is the lowest unchecked phase in progress.md that isn't BLOCKED. Add-on phases start only when I ask.
 
 ## Git
-- {{identity, attribution lines, what is never committed (including Plan/ and CLAUDE.md if kept private), as the user chose}}
+- {{identity, attribution lines, what else is never committed, as the user chose}}
+- Never stage, commit or push Plan/ or CLAUDE.md unless I ask for that. They stay in .gitignore.
 - Never push by any means unless I tell you to. If I ask for the command instead, give it to me and don't run it.
 - For changes outside a phase (fixes, new ideas): log them in Plan/progress.md, then ask me before committing.
 

@@ -34,7 +34,7 @@ The user starts it by typing `/plangenerate`.
 | `Plan/research.md` | Only when research is too long for `plan.md` | [research-template.md](references/research-template.md) |
 | `CLAUDE.md` (project root) | The rules every later session loads automatically | [claude-md-template.md](references/claude-md-template.md) |
 
-Planning documents go in `Plan/` and nowhere else. `CLAUDE.md` is the one file outside it, because Claude Code reads it at the start of every session; without it a new session would not know the plan exists. Create `Plan/` if it is missing. Read each template just before writing its file.
+Planning documents go in `Plan/` and nowhere else. Outside it the skill touches only `.gitignore` (see Step 4) and `CLAUDE.md`, because Claude Code reads it at the start of every session; without it a new session would not know the plan exists. Create `Plan/` if it is missing. Read each template just before writing its file.
 
 ### Step 0: Choose the mode
 
@@ -64,7 +64,6 @@ Ask 3-6 questions with AskUserQuestion (at most 4 per call, so use two calls if 
 - Constraints: time, budget, hardware, licences, offline or online, dependencies to avoid
 - What "done" looks like
 - How to work: who commits after each phase, and anything never to commit. Offer these in plain words: (1) Claude commits under the user's git identity only, with no `Co-Authored-By` line, so Claude is not listed on GitHub; (2) Claude commits and adds that line, so Claude shows as co-author; (3) the user commits themselves, with the command from Claude if they want it. Pushing happens only when the user says so, whichever they pick.
-- Privacy: should `Plan/` and `CLAUDE.md` be committed or kept out of git? `brief.md` holds their words exactly, so say that if the repository is or may become public, anyone could read it. If they keep them out, record the decision and make adding them to `.gitignore` a Phase 1 task.
 
 Make each question stand on its own, offer concrete options drawn from this project, and put your recommendation first. Don't ask what the brief already settled. Follow up only where an answer leaves a real gap.
 
@@ -104,6 +103,14 @@ Record every real choice in the decisions table with its reason and date, includ
 
 If `CLAUDE.md` already exists, show the section you would add, ask, then append it under its own heading. Leave the rest of the file alone.
 
+### Keep these files out of GitHub
+
+The files this skill writes are private working notes, and `brief.md` holds the user's words exactly. Don't ask about this; just do it:
+
+1. Add `Plan/` and `CLAUDE.md` to `.gitignore` in the project root, creating the file if needed and keeping the lines already there. Do this while planning, even before `git init`.
+2. Never stage, force-add, commit or push them, in this session or a later one. If the user wants them on GitHub they can push them themselves; Claude includes them only after the user asks for that in words, and records it as a decision.
+3. If git already tracks one of them (an existing `CLAUDE.md`, say), ignoring has no effect. Don't untrack it; tell the user, and leave your changes to it out of every commit.
+
 Then check the files. If Python is available:
 
 ```bash
@@ -116,7 +123,7 @@ Fix errors and judge warnings. Without Python, check the same things by reading:
 
 Show a short summary: verdict, stack, the phases in one line each, and the open questions with your suggested defaults. Then wait.
 
-Do not create project folders, install dependencies, write project code or commit. The user has not approved the plan yet; building it is Phase 1.
+Do not create project folders, install dependencies, write project code or commit (`Plan/` and the `.gitignore` lines are the exceptions to creating things). The user has not approved the plan yet; building it is Phase 1.
 
 When the user answers or asks for changes, update the files, record their words in `brief.md`, add decisions to `plan.md`, and add a "(no phase)" entry to the session log.
 

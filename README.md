@@ -34,7 +34,7 @@ it one phase at a time.
 * **Stays in control** — no code, installs or commits while planning; you choose which phases to build.
 * **Your Git, your call** — choose who commits and whether Claude appears as co-author; nothing is pushed until you say so.
 * **Sized to the project** — a small script gets a short plan.
-* **Privacy aware** — asks whether the plan files should be committed.
+* **Plan files stay private** — `Plan/` and `CLAUDE.md` are added to `.gitignore`, so they don't reach GitHub unless you decide to push them.
 * **Resumes** — run it again to see where the project stands. Nothing is overwritten.
 * **Manual only** — it runs only when you type `/plangenerate`; Claude never starts it on its own.
 
@@ -123,8 +123,8 @@ your-project/
 All planning documents go in `Plan/`. `CLAUDE.md` sits in the project root because Claude Code reads it
 there; if you already have one, the skill asks before adding to it.
 
-`brief.md` holds your prompt and answers word for word. The skill asks whether to commit these files;
-read them before making a project public.
+`brief.md` holds your prompt and answers word for word, so the skill lists `Plan/` and `CLAUDE.md` in
+`.gitignore`. To publish them, remove those lines and push them yourself, or ask Claude to.
 
 ## Project Structure
 

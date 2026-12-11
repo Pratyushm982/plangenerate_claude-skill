@@ -104,6 +104,15 @@ def check(root):
             warnings.append("CLAUDE.md does not mention Plan/")
         for match in unfilled(text, known):
             warnings.append(f"CLAUDE.md: possibly unfilled placeholder {match}")
+
+    ignore = root / ".gitignore"
+    ignored = set()
+    if ignore.is_file():
+        ignored = {line.strip().strip("/") for line in
+                   ignore.read_text(encoding="utf-8-sig", errors="replace").splitlines()}
+    for name in ("Plan", "CLAUDE.md"):
+        if name not in ignored:
+            warnings.append(f".gitignore does not list {name}: it could reach GitHub")
     return errors, warnings
 
 
